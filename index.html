@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blessed Fast Food</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#home" class="logo">
+        <img src="images/logo.png.jpg" alt="logo" style="width:200px; height:auto;">
+        <span class="shop-name">Blessed Fast Food</span>
+    </a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <span id="open-status" class="open-status">Checking...</span>
+    </nav>
+    <button class="cart-button" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="small-title">WELCOME TO</p>
+        <h1>Blessed<br>Fast Food</h1>
+        <p>Delicious fried rice and chicken, freshly prepared for you.</p>
+                <p class="tagline">We are available for all occasions - Weddings, Funerals, Parties & More!</p>
+        <p class="hours-tag">Wed - Mon: 8AM - 10PM | Tuesday Closed | <span id="hero-status"></span></p>    
+        
+        <a href="#menu" class="order-button">Order Now</a>
+    </div>
+</section>
+
+<section id="menu" class="menu">
+    <div class="section-heading">
+        <p class="small-title">OUR MENU</p>
+        <h2>Fried Rice & Chicken</h2>
+        <p>Choose your meal and add it to your order.</p>
+    </div>
+    <div class="food-grid">
+        <div class="food-card">
+            <div class="food-image"><img src="images/food-30.jpg" alt="Fried rice and chicken"></div>
+            <div class="food-info">
+                <p class="meal-size">REGULAR</p>
+                <h3>Fried Rice & Chicken</h3>
+                <div class="food-bottom"><strong>GH₵30</strong><button onclick="addToCart('Fried Rice & Chicken - GH₵30',30)">Add +</button></div>
+            </div>
+        </div>
+        <div class="food-card featured">
+            <div class="food-image"><img src="images/food-40.jpg" alt="Fried rice and chicken"></div>
+            <div class="food-info">
+                <p class="meal-size">MEDIUM</p>
+                <h3>Fried Rice & Chicken</h3>
+                <div class="food-bottom"><strong>GH₵40</strong><button onclick="addToCart('Fried Rice & Chicken - GH₵40',40)">Add +</button></div>
+            </div>
+        </div>
+        <div class="food-card">
+            <div class="food-image"><img src="images/food-50.jpg" alt="Fried rice and chicken"></div>
+            <div class="food-info">
+                <p class="meal-size">LARGE</p>
+                <h3>Fried Rice & Chicken</h3>
+                <div class="food-bottom"><strong>GH₵50</strong><button onclick="addToCart('Fried Rice & Chicken - GH₵50',50)">Add +</button></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="about-content">
+        <p class="small-title">ABOUT US</p>
+        <h2>Good food.<br>Made with care.</h2>
+        <p>Blessed Fast Food serves delicious fried rice and chicken prepared fresh for our customers.</p>
+        <div class="hours-box">
+            <h3>🕒 Working Hours</h3>
+            <p><strong>Wednesday - Monday:</strong> 8:00 AM - 10:00 PM</p>
+            <p><strong>Tuesday:</strong> <span class="closed-text">CLOSED</span></p>
+            <p id="live-open-status" class="live-status"></p>
+        
+		        <p id="live-open-status" class="live-status"></p>  
+    </div>
+    <div class="occasions-box">  
+        <h3>🎉 We Cater For All Occasions</h3>
+        <ul>
+            <li>✅ Weddings & Engagements</li>
+            <li>✅ Funerals & Memorials</li>
+            <li>✅ Birthday Parties</li>
+            <li>✅ Office Programs</li>
+            <li>✅ Any event - just call us!</li>
+        </ul>
+        <p class="occasion-note">Bulk orders? Chat us on WhatsApp for special price!</p>
+    </div>
+</div>  
+</section>
+		
+		</div>
+    </div>
+</section>
+
+<div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+<aside id="cart" class="cart">
+    <div class="cart-header">
+        <div><p class="small-title">YOUR ORDER</p><h2>Order Summary</h2></div>
+        <button class="close-button" onclick="closeCart()">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"><p class="empty">Your order is empty.</p></div>
+    <div class="cart-footer">
+        <div class="total"><span>Total (Food Only)</span><strong id="cart-total">GH₵0</strong></div>
+        <button class="checkout-button" onclick="openCheckout()">Continue</button>
+    </div>
+</aside>
+
+<div id="checkout" class="checkout-overlay">
+    <div class="checkout-box">
+        <button class="close-button" onclick="closeCheckout()">×</button>
+        <p class="small-title">DELIVERY</p>
+        <h2>Your Details</h2>
+        <p class="checkout-text">Pay for food via MoMo, share location, then send WhatsApp order.</p>
+
+        <form id="order-form">
+            <label>Your Name<input type="text" id="customer-name" placeholder="Enter your name" required></label>
+            <label>Phone Number<input type="tel" id="customer-phone" placeholder="024 000 0000" required></label>
+            <label>Delivery Address<textarea id="customer-address" placeholder="Enter delivery address e.g. House number, area" required></textarea></label>
+
+            <div class="location-section">
+                <label>📍 Share Your Location (for rider)</label>
+                <button type="button" id="share-location-btn" class="location-btn" onclick="shareLocation()">📍 Click to Share My Location</button>
+                <p id="location-status" class="location-status">Not shared yet - please click to share</p>
+                <input type="hidden" id="customer-maplink">
+            </div>
+
+            <label>Order Note<textarea id="customer-note" placeholder="Optional"></textarea></label>
+
+            <div class="checkout-total">
+                <span>Food Total to Pay</span>
+                <strong id="checkout-total">GH₵0</strong>
+            </div>
+
+            <div class="payment-box">
+                <h3>💳 Pay For Food Only (MoMo)</h3>
+                <div class="momo-details">
+                    <p><strong>MoMo Number:</strong> 0595559014</p>
+                    <p><strong>Name:</strong> Felix Tetteh</p>
+                    <p class="pay-instruction">1. Pay the Food Total above to this MoMo<br>2. Copy Transaction ID below<br>3. Delivery fee will be told on WhatsApp and you pay to rider</p>
+                </div>
+                <label>MoMo Transaction ID / Reference
+                    <input type="text" id="momo-transaction" placeholder="e.g. 1234567890 or Your Name" required>
+                </label>
+            </div>
+
+            <div class="delivery-info-box">
+                <p>🚚 <strong>Delivery Fee:</strong> Will be calculated based on your shared location and sent to you on WhatsApp. You pay delivery fee when rider delivers.</p>
+            </div>
+
+            <button type="submit" class="whatsapp-button">💬 Pay & Send Order on WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
